@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.5.0';
+export const APP_VERSION = '1.5.1';
 export const PUBLIC_APP_URL = 'https://remured.github.io/Vokabeltrainer/';
 
 export const STORAGE_KEYS = {
