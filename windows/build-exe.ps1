@@ -17,6 +17,7 @@ if (-not (Test-Path $IconPath)) {
 $Assets = @(
     "index.html",
     "manifest.webmanifest",
+    "version.json",
     "icon.svg",
     "sw.js",
     "css/styles.css",

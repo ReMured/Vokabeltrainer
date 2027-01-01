@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, STORAGE_KEYS } from './config.js';
+import { APP_VERSION, DEFAULT_SETTINGS, PUBLIC_APP_URL, STORAGE_KEYS } from './config.js';
 import { isGitHubConfigured, syncWithGitHub } from './githubSync.js';
 import { icon } from './icons.js';
 import { playSaveSuccessSound } from './sound.js';
@@ -43,6 +43,9 @@ const state = {
 let activeCleanup = null;
 let syncTimer = null;
 let deferredInstallPrompt = null;
+let swRegistration = null;
+let pendingUpdateVersion = null;
+let isReloadingForUpdate = false;
 
 function getEffectiveTheme() {
   const pref = state.settings.theme || 'system';
@@ -283,6 +286,11 @@ function navigate(route, params = {}) {
   state.routeParams = params;
   renderShell();
   window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Apply deferred auto-update as soon as user leaves scan/practice
+  if (pendingUpdateVersion && isSafeToAutoReload()) {
+    applyWebAppUpdate(pendingUpdateVersion);
+  }
 }
 
 function getSyncLabel() {
@@ -343,6 +351,7 @@ function createCtx() {
     restoreVocabItem,
     removeDemoVocab,
     signOutDevice,
+    checkForAppUpdate,
     markPracticeActivity,
     triggerSync,
     showToast,
@@ -531,10 +540,132 @@ function checkSetupHashOnLoad() {
   }
 }
 
-function registerServiceWorker() {
-  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+function isLocalDesktopMode() {
+  const host = window.location.hostname;
+  return host === '127.0.0.1' || host === 'localhost';
+}
+
+function isSafeToAutoReload() {
+  const modalOpen = Boolean(document.getElementById('modal-root')?.innerHTML?.trim());
+  if (modalOpen) return false;
+  // Never interrupt an active camera scan or practice session
+  return state.route !== 'scan' && state.route !== 'practice';
+}
+
+async function applyWebAppUpdate(newVersion) {
+  if (isReloadingForUpdate) return;
+  const alreadyTried = sessionStorage.getItem('vocabscan_reloaded_ver');
+  if (alreadyTried === newVersion) return;
+
+  isReloadingForUpdate = true;
+  sessionStorage.setItem('vocabscan_reloaded_ver', newVersion);
+  showToast(`Neue Version v${newVersion} gefunden — App wird aktualisiert…`, { duration: 3000 });
+
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    if (swRegistration) {
+      await swRegistration.update().catch(() => {});
+    }
+  } catch {}
+
+  setTimeout(() => {
+    window.location.reload();
+  }, 750);
+}
+
+async function checkForAppUpdate(manual = false) {
+  if (!window.location.protocol.startsWith('http')) return;
+
+  if (swRegistration) {
+    swRegistration.update().catch(() => {});
   }
+
+  const versionUrl = isLocalDesktopMode()
+    ? `${PUBLIC_APP_URL}version.json?t=${Date.now()}`
+    : `./version.json?t=${Date.now()}`;
+
+  try {
+    const res = await fetch(versionUrl, { cache: 'no-store' });
+    if (!res.ok) {
+      if (manual) showToast('Update-Prüfung momentan nicht erreichbar.');
+      return;
+    }
+    const data = await res.json();
+    const remoteVersion = String(data?.version || '').trim();
+    if (!remoteVersion || remoteVersion === APP_VERSION) {
+      if (manual) showToast(`VocabScan v${APP_VERSION} ist bereits aktuell!`);
+      return;
+    }
+
+    if (isLocalDesktopMode()) {
+      showToast(`Neue Version v${remoteVersion} auf GitHub verfügbar (aktuell v${APP_VERSION}).`, {
+        actionLabel: 'Öffnen',
+        duration: 8000,
+        onAction: () => window.open('https://github.com/ReMured/Vokabeltrainer', '_blank', 'noopener'),
+      });
+      return;
+    }
+
+    pendingUpdateVersion = remoteVersion;
+    if (isSafeToAutoReload()) {
+      await applyWebAppUpdate(remoteVersion);
+    } else {
+      showToast(`Neue Version v${remoteVersion} verfügbar!`, {
+        actionLabel: 'Jetzt aktualisieren',
+        duration: 10000,
+        onAction: () => applyWebAppUpdate(remoteVersion),
+      });
+    }
+  } catch {
+    if (manual) showToast('Keine Internetverbindung für Update-Prüfung.');
+  }
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || !window.location.protocol.startsWith('http')) return;
+
+  const hadController = Boolean(navigator.serviceWorker.controller);
+
+  navigator.serviceWorker
+    .register('./sw.js', { updateViaCache: 'none' })
+    .then((reg) => {
+      swRegistration = reg;
+      reg.update().catch(() => {});
+
+      reg.addEventListener('updatefound', () => {
+        const worker = reg.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller && !isLocalDesktopMode()) {
+            checkForAppUpdate(false);
+          }
+        });
+      });
+    })
+    .catch(() => {});
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || isLocalDesktopMode() || isReloadingForUpdate) return;
+    if (isSafeToAutoReload()) {
+      isReloadingForUpdate = true;
+      window.location.reload();
+    }
+  });
+}
+
+function startUpdateMonitor() {
+  if (!window.location.protocol.startsWith('http')) return;
+  // Check shortly after launch, on returning to the app, and every 5 minutes
+  setTimeout(() => checkForAppUpdate(false), 2500);
+  setInterval(() => checkForAppUpdate(false), 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      checkForAppUpdate(false);
+    }
+  });
 }
 
 function startDesktopHeartbeat() {
@@ -577,6 +708,7 @@ if (window.matchMedia) {
 renderShell();
 checkSetupHashOnLoad();
 registerServiceWorker();
+startUpdateMonitor();
 startDesktopHeartbeat();
 
 // Auto-sync silently on launch if configured

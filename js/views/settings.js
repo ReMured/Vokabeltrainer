@@ -1,3 +1,4 @@
+import { APP_VERSION } from '../config.js';
 import { isGitHubConfigured } from '../githubSync.js';
 import { icon } from '../icons.js';
 import { renderQrSvg } from '../qrcode.js';
@@ -14,7 +15,7 @@ function escapeHtml(str) {
 }
 
 export function renderSettings(container, ctx) {
-  const { state, updateSettings, triggerSync, removeDemoVocab, signOutDevice, showToast, openModal, closeModal } = ctx;
+  const { state, updateSettings, triggerSync, removeDemoVocab, signOutDevice, checkForAppUpdate, showToast, openModal, closeModal } = ctx;
   const s = state.settings;
   const ghReady = isGitHubConfigured(s);
   const hasAnyKeys = Boolean(ghReady || s.geminiApiKey?.trim());
@@ -367,6 +368,12 @@ export function renderSettings(container, ctx) {
               `
               : ''
           }
+
+          <div class="divider"></div>
+          <div class="row-between">
+            <span class="help-text">Installierte App-Version: <strong>VocabScan v${APP_VERSION}</strong> (automatische Update-Prüfung aktiv)</span>
+            <button class="btn btn-secondary btn-sm" data-action="check-update">${icon('refresh', 14)} Nach Updates suchen</button>
+          </div>
         </section>
       </div>
     `;
@@ -469,6 +476,10 @@ export function renderSettings(container, ctx) {
       await removeDemoVocab();
       showToast('Demo-Vokabeln entfernt.');
       render();
+    });
+
+    container.querySelector('[data-action="check-update"]')?.addEventListener('click', () => {
+      checkForAppUpdate(true);
     });
   }
 

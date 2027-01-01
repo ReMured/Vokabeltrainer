@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocabscan-v10';
+const CACHE_NAME = 'vocabscan-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('__vocabscan_')) return;
+  if (url.pathname.includes('__vocabscan_') || url.pathname.endsWith('/version.json')) return;
 
   event.respondWith(
     fetch(request)

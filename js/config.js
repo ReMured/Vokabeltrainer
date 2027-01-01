@@ -1,3 +1,6 @@
+export const APP_VERSION = '1.2.0';
+export const PUBLIC_APP_URL = 'https://remured.github.io/Vokabeltrainer/';
+
 export const STORAGE_KEYS = {
   VOCAB: 'vocabscan_vocab_v1',
   SETTINGS: 'vocabscan_settings_v1',
