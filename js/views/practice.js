@@ -26,7 +26,7 @@ export function renderPractice(container, ctx, params = {}) {
   const activeVocab = state.vocab.filter((v) => !v.deleted);
   const allTags = Array.from(new Set(activeVocab.flatMap((v) => v.tags || []))).sort();
 
-  let mode = 'flashcard'; // 'flashcard' | 'typing'
+  let mode = 'typing'; // 'typing' (default) | 'flashcard'
   let direction = 'de_to_en'; // 'en_to_de' | 'de_to_en' | 'mixed'
   let filter = params.filter || 'due'; // 'due' | 'all' | 'unlearned' | 'unsure' | 'good' | 'very_good'
   let tagFilter = 'all';
@@ -190,11 +190,11 @@ export function renderPractice(container, ctx, params = {}) {
           <div class="field">
             <label>1. Abfragemodus</label>
             <div class="grid-2">
-              <button class="btn ${mode === 'flashcard' ? 'btn-primary' : 'btn-secondary'} btn-lg" data-set-mode="flashcard">
-                Karteikarten (Umdrehen)
-              </button>
               <button class="btn ${mode === 'typing' ? 'btn-primary' : 'btn-secondary'} btn-lg" data-set-mode="typing">
                 Schreibmodus (Eintippen)
+              </button>
+              <button class="btn ${mode === 'flashcard' ? 'btn-primary' : 'btn-secondary'} btn-lg" data-set-mode="flashcard">
+                Karteikarten (Umdrehen)
               </button>
             </div>
           </div>

@@ -166,7 +166,17 @@ async function triggerSync(verbose = false) {
       playSaveSuccessSound(state.settings.soundEnabled !== false);
       showToast(`Erfolgreich mit privatem Repo "${result.repoInfo.fullName}" synchronisiert!`);
     }
-    renderCurrentViewOnly();
+
+    const modalOpen = Boolean(document.getElementById('modal-root')?.innerHTML?.trim());
+    const activeTag = document.activeElement?.tagName;
+    const isTypingInForm = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+    const isInteractiveSession = state.route === 'practice' || state.route === 'scan';
+
+    if (!isInteractiveSession && !modalOpen && !isTypingInForm) {
+      renderCurrentViewOnly();
+    } else {
+      updateBadges();
+    }
   } catch (err) {
     state.syncStatus = {
       ...state.syncStatus,
