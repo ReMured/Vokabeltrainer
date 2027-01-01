@@ -464,8 +464,8 @@ export function renderPractice(container, ctx, params = {}) {
                     <div class="feedback-banner feedback-${typedCheck.result}">
                       ${
                         typedCheck.result === 'exact'
-                          ? `Perfekt! Richtig geschrieben: <strong>${escapeHtml(typedCheck.expected)}</strong>`
-                          : `Falsch geschrieben — <strong>als Falsch abgelegt</strong>! Deine Eingabe: „${escapeHtml(typedValue || '—')}“ · Richtige Lösung: <strong>${escapeHtml(typedCheck.expected)}</strong>`
+                          ? `Perfekt! Richtig geschrieben: <strong>${escapeHtml(typedValue.trim())}</strong>`
+                          : `Falsch geschrieben! Deine Eingabe: „${escapeHtml(typedValue.trim() || '—')}“ · Richtige Schreibweise: <strong>${escapeHtml(typedCheck.expected)}</strong>`
                       }
                     </div>
 
