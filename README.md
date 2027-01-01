@@ -4,11 +4,10 @@
 
 # VocabScan — Englisch-Vokabeltrainer
 
-**Scanne deine Karteikarten per 2-Foto-Kamera-Scan, prüfe sie in Sekunden und lerne Englisch auf PC, Tablet und Smartphone — kostenlos, datenschutzfreundlich und ohne eigenen Server.**
+**Scanne deine Karteikarten ein, prüfe sie in Sekunden und lerne Englisch auf PC, Tablet und Smartphone**
 
 [![Live Demo](https://img.shields.io/badge/Live%20App-%C3%96ffnen-4f46e5?style=for-the-badge)](https://remured.github.io/Vokabeltrainer/)
 [![Platform](https://img.shields.io/badge/Plattform-Web%20%7C%20Windows%20%7C%20Android%20%7C%20iOS-059669?style=for-the-badge)](#schnellstart-in-10-sekunden)
-[![Zero Build](https://img.shields.io/badge/Architektur-Zero--Build%20PWA-7c3aed?style=for-the-badge)](#f%C3%BCr-entwickler)
 [![Privacy](https://img.shields.io/badge/Daten-100%25%20Privat%20bei%20dir-0f172a?style=for-the-badge)](#vokabeln-privat-zwischen-pc--handy-synchronisieren)
 
 <br />
@@ -23,7 +22,7 @@
 
 - [Was kann VocabScan?](#was-kann-vocabscan)
 - [Schnellstart in 10 Sekunden](#schnellstart-in-10-sekunden)
-- [Als echte App installieren (Windows, Android & iPhone)](#als-echte-app-installieren-windows-android--iphone)
+- [App installieren](#app-installieren)
 - [Kamera-Scan einrichten (Google Gemini API-Key)](#kamera-scan-einrichten-google-gemini-api-key)
 - [Vokabeln privat zwischen PC & Handy synchronisieren](#vokabeln-privat-zwischen-pc--handy-synchronisieren)
 - [Neuer PC, Handy-Übertragung & sicher Abmelden](#neuer-pc-handy-%C3%BCbertragung--sicher-abmelden)
@@ -37,12 +36,11 @@
 | Funktion | Beschreibung |
 | :--- | :--- |
 | **2-Foto-Kamera-Scan** | Geführter Ablauf (**Foto 1: Vorderseite** → **Foto 2: Rückseite**) per Webcam, Handykamera oder Datei-Upload. Erkennt vorgedruckte Karteikarten und handgeschriebene Sätze einheitlich inklusive optionaler **Zusatz-Beispielsätze**. |
-| **Kamera nur beim Scannen aktiv** | Die Kamera bleibt standardmäßig aus und schaltet sich nach Foto 2, bei Abbruch oder beim Minimieren sofort wieder komplett ab. |
-| **Schnelle Text-Kontrolle & Signaltöne** | Nach dem Scan erscheinen direkt nur die erkannten Wörter & Beispielsätze zur Rechtschreibkontrolle. Angenehme Signaltöne bestätigen Aufnahme, Erkennung und Speicherung (stummschaltbar). |
+| **Schnelle Text-Kontrolle** | Nach dem Scan erscheinen direkt nur die erkannten Wörter & Beispielsätze zur Rechtschreibkontrolle. |
 | **Intelligenter Duplikatschutz** | Duplikate werden anhand des englischen Wortes verhindert. Wird eine bereits gespeicherte Vokabel erneut gescannt, stuft die App sie automatisch **um 1 Stufe zurück** (z. B. *Sehr gut → Gut*, *Gut → Unsicher*). |
-| **Karteikarten, Schreibmodus & Audio** | Übe mit umdrehbaren Karteikarten oder im strengen **Schreibmodus** (falsch geschriebene Wörter werden direkt als *Falsch* abgelegt). Englische **Sprachausgabe** für Wörter und Beispielsätze ist eingebaut. |
+| **Karteikarten, Schreibmodus & Audio** | Übe mit umdrehbaren Karteikarten oder im **Schreibmodus**. Englische **Sprachausgabe** für Wörter und Beispielsätze ist eingebaut. |
 | **4-Stufen-Statistik & Übersicht** | Visuelle Fortschrittsanzeige für **Nicht gelernt**, **Unsicher**, **Gut** und **Sehr gut** – jede Stufe lässt sich mit einem Klick gezielt üben oder filtern. |
-| **Vokabel-Verwaltung & Suche** | Gespeicherte Vokabeln bearbeiten, löschen (mit Rückgängig), nach **Teilwort** oder **Ganzwort** suchen sowie als JSON-Backup sichern. |
+| **Vokabel-Verwaltung & Suche** | Gespeicherte Vokabeln bearbeiten, löschen (mit Rückgängig) sowie nach **Teilwort** oder **Ganzwort** suchen. |
 | **Hell-/Dunkel-Design** | Direkt umschaltbar über den Theme-Button in der Seitenleiste bzw. Kopfzeile. |
 
 ---
@@ -57,9 +55,9 @@ Du brauchst **keinen Account** und **keine Installation**, um VocabScan sofort a
 
 ---
 
-## Als echte App installieren (Windows, Android & iPhone)
+## App installieren
 
-Du kannst VocabScan auf jedem Gerät wie eine normale App mit eigenem Symbol installieren — **kostenlos, automatisch aktuell und ohne Windows-SmartScreen-Warnung**:
+Du kannst VocabScan auf jedem Gerät installieren — kostenlos und automatisch aktuell:
 
 - **Windows (Edge oder Chrome):**
   1. Öffne **[https://remured.github.io/Vokabeltrainer/](https://remured.github.io/Vokabeltrainer/)**.
@@ -69,15 +67,6 @@ Du kannst VocabScan auf jedem Gerät wie eine normale App mit eigenem Symbol ins
   1. Link öffnen → auf **„App“** (oben rechts) oder im Browser-Menü (`⋮`) auf **„App installieren“** tippen.
 - **iPhone / iPad (Safari):**
   1. Link in Safari öffnen → unten auf **Teilen** tippen → **„Zum Home-Bildschirm“** auswählen.
-
-<details>
-<summary><strong>Alternative: Windows Desktop-Datei (<code>VocabScan.exe</code>) direkt nutzen</strong></summary>
-
-Im Repository liegt zusätzlich die eigenständige Datei [`VocabScan.exe`](./VocabScan.exe) (~226 KB), die ohne Internetverbindung lokal gestartet werden kann.
-
-> **Hinweis zu Windows SmartScreen:** Da `VocabScan.exe` ein kostenloses Open-Source-Projekt ohne kostenpflichtiges Code-Signing-Zertifikat ist, zeigt Windows nach dem Download aus dem Internet einmalig eine blaue Schutzmeldung (*„Unbekannter Herausgeber“*). Klicke dort einfach auf **„Weitere Informationen“ → „Trotzdem ausführen“** – oder nutze die oben beschriebene Browser-App-Installation, bei der diese Meldung gar nicht erscheint.
-
-</details>
 
 ---
 
@@ -96,9 +85,7 @@ Fertig! Jetzt kannst du unter **2-Foto-Scan** Vorder- und Rückseite deiner Kart
 
 ## Vokabeln privat zwischen PC & Handy synchronisieren
 
-VocabScan speichert **keine** Daten auf fremden Servern. Stattdessen verbindet jede Person einfach ihr **eigenes privates GitHub-Repository** — so kannst ausschließlich du deine Vokabeln lesen und verändern.
-
-> **Gut zu wissen:** Du musst im Repository **keinen** Ordner manuell anlegen. VocabScan erstellt `private/vocab.json` beim ersten Sync vollautomatisch für dich.
+VocabScan speichert Daten auf einem eigenen privaten GitHub-Repository — so kannst ausschließlich du deine Vokabeln lesen und verändern.
 
 ### Schritt-für-Schritt-Anleitung (einmalig, ca. 2 Minuten)
 
@@ -148,13 +135,6 @@ Du musst GitHub und deinen Gemini API-Key **nur ein einziges Mal** einrichten:
 ---
 
 ## Häufige Fragen (FAQ)
-
-<details>
-<summary><strong>Warum kann der Ordner <code>private/</code> nicht einfach hier in diesem App-Repo liegen?</strong></summary>
-
-Auf GitHub gilt die Sichtbarkeit (*Public* oder *Private*) immer für ein **gesamtes Repository** — einzelne Unterordner lassen sich nicht privat schalten. Da das App-Repository öffentlich ist (für kostenloses GitHub Pages), legt jeder Nutzer sein eigenes privates Daten-Repository an. So bleiben fremde und eigene Vokabeln zu 100 % voneinander getrennt.
-
-</details>
 
 <details>
 <summary><strong>Was passiert, wenn ich eine bereits bekannte Vokabel versehentlich noch einmal scanne?</strong></summary>
