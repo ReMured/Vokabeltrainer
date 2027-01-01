@@ -1271,8 +1271,36 @@ button {
   height: auto;
 }
 
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.summary-grid .stat-card {
+  min-width: 0;
+  padding: 14px 8px;
+}
+
 /* Mobile polish */
 @media (max-width: 640px) {
+  .summary-grid {
+    gap: 8px;
+  }
+
+  .summary-grid .stat-card {
+    padding: 12px 6px;
+  }
+
+  .summary-grid .status-chip {
+    padding: 3px 7px;
+    font-size: 0.72rem;
+  }
+
+  .summary-grid .stat-value {
+    font-size: 1.55rem;
+  }
   .page-title {
     font-size: 1.38rem;
   }

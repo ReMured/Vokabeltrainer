@@ -283,7 +283,7 @@ export function renderPractice(container, ctx, params = {}) {
           <h2>Session abgeschlossen!</h2>
           <p class="page-subtitle">Du hast ${sessionStats.total} Vokabel${sessionStats.total === 1 ? '' : 'n'} geübt (${pct} % sicher gewusst).</p>
 
-          <div class="grid-4" style="grid-template-columns:repeat(3,1fr);">
+          <div class="summary-grid">
             <div class="stat-card" style="align-items:center;">
               <span class="status-chip status-very_good">Gewusst</span>
               <div class="stat-value" style="color:var(--st-very-good);">${sessionStats.good}</div>
