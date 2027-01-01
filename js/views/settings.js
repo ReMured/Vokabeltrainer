@@ -2,6 +2,7 @@ import { APP_VERSION } from '../config.js';
 import { isGitHubConfigured } from '../githubSync.js';
 import { icon } from '../icons.js';
 import { renderQrSvg } from '../qrcode.js';
+import { openQrScannerModal } from '../qrScanner.js';
 import { playSaveSuccessSound, playScanSuccessSound } from '../sound.js';
 import { speakEnglish } from '../speech.js';
 import { decodeSetupPayload, encodeSetupPayload } from '../storage.js';
@@ -137,15 +138,20 @@ export function renderSettings(container, ctx) {
           !isConnected
             ? `
               <section class="card stack-sm" style="border-color:var(--primary);">
-                <h2 class="card-title" style="margin:0;">${icon('qr', 18)} Schon eingerichtet? Schnellanmeldung per Setup-Code</h2>
+                <h2 class="card-title" style="margin:0;">${icon('qr', 18)} Schon eingerichtet? Schnellanmeldung per QR-Code oder Setup-Code</h2>
                 <p class="help-text">
-                  An einem neuen PC oder nach dem Abmelden musst du GitHub & Google API <strong>nicht</strong> neu einrichten — füge einfach deinen gespeicherten Setup-Code ein:
+                  An einem neuen PC oder Smartphone musst du GitHub & Google API <strong>nicht</strong> neu einrichten — scanne einfach den QR-Code vom PC oder füge deinen Setup-Code ein:
                 </p>
+                <div class="row">
+                  <button type="button" class="btn btn-primary" data-action="scan-setup-qr">
+                    ${icon('camera', 16)} QR-Code vom PC scannen (Kamera öffnen)
+                  </button>
+                </div>
                 <form id="quick-login-form" class="row" style="align-items:flex-end;">
                   <div class="field" style="flex:1;min-width:220px;">
-                    <input id="quick-setup-input" class="input" placeholder="Persönlichen Setup-Code hier einfügen…" autocomplete="off" />
+                    <input id="quick-setup-input" class="input" placeholder="Oder persönlichen Setup-Code hier einfügen…" autocomplete="off" />
                   </div>
-                  <button type="submit" class="btn btn-primary">${icon('check', 16)} Anmelden & Vokabeln laden</button>
+                  <button type="submit" class="btn btn-secondary">${icon('check', 16)} Anmelden & Vokabeln laden</button>
                 </form>
               </section>
             `
@@ -282,6 +288,9 @@ export function renderSettings(container, ctx) {
           </p>
 
           <div class="row">
+            <button class="btn btn-primary" data-action="scan-setup-qr">
+              ${icon('camera', 16)} QR-Code vom PC scannen
+            </button>
             <button class="btn btn-secondary" data-action="toggle-qr">
               ${icon('qr', 16)} ${showTransferQr ? 'QR-Code ausblenden' : 'Persönlichen Setup-QR-Code anzeigen'}
             </button>
@@ -397,6 +406,20 @@ export function renderSettings(container, ctx) {
     };
 
     container.querySelector('[data-action="open-signout"]')?.addEventListener('click', openSignOutModal);
+
+    container.querySelectorAll('[data-action="scan-setup-qr"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openQrScannerModal({
+          openModal,
+          closeModal,
+          showToast,
+          soundEnabled: state.settings.soundEnabled !== false,
+          onDetected: async (rawQrText) => {
+            await applySetupCode(rawQrText);
+          },
+        });
+      });
+    });
 
     container.querySelector('#quick-login-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();

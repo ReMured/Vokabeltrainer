@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocabscan-v11';
+const CACHE_NAME = 'vocabscan-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const CORE_ASSETS = [
   './js/githubSync.js',
   './js/gemini.js',
   './js/qrcode.js',
+  './js/qrScanner.js',
+  './js/vendor/jsqr.min.js',
   './js/icons.js',
   './js/views/dashboard.js',
   './js/views/scan.js',

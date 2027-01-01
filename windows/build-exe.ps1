@@ -30,6 +30,8 @@ $Assets = @(
     "js/githubSync.js",
     "js/gemini.js",
     "js/qrcode.js",
+    "js/qrScanner.js",
+    "js/vendor/jsqr.min.js",
     "js/icons.js",
     "js/views/dashboard.js",
     "js/views/scan.js",

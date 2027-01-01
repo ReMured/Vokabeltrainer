@@ -104,9 +104,12 @@ function showToast(message, options = {}) {
   }, options.duration || 4200);
 }
 
-function openModal(html) {
+let activeModalOnClose = null;
+
+function openModal(html, onClose = null) {
   const root = document.getElementById('modal-root');
   if (!root) return;
+  activeModalOnClose = typeof onClose === 'function' ? onClose : null;
   root.innerHTML = `
     <div class="modal-backdrop" id="modal-backdrop">
       <div class="modal-panel" role="dialog" aria-modal="true">${html}</div>
@@ -118,8 +121,15 @@ function openModal(html) {
 }
 
 function closeModal() {
+  const cb = activeModalOnClose;
+  activeModalOnClose = null;
   const root = document.getElementById('modal-root');
   if (root) root.innerHTML = '';
+  if (cb) {
+    try {
+      cb();
+    } catch {}
+  }
 }
 
 function scheduleBackgroundSync() {
