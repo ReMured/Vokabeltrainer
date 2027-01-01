@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocabscan-v12';
+const CACHE_NAME = 'vocabscan-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
