@@ -37,7 +37,7 @@
 | :--- | :--- |
 | **2-Foto-Kamera-Scan** | Geführter Ablauf (**Foto 1: Vorderseite** → **Foto 2: Rückseite**) per Webcam, Handykamera oder Datei-Upload. Erkennt vorgedruckte Karteikarten und handgeschriebene Sätze einheitlich inklusive optionaler **Zusatz-Beispielsätze**. |
 | **Schnelle Text-Kontrolle** | Nach dem Scan erscheinen direkt nur die erkannten Wörter & Beispielsätze zur Rechtschreibkontrolle. |
-| **Intelligenter Duplikatschutz** | Duplikate werden anhand des englischen Wortes verhindert. Wird eine bereits gespeicherte Vokabel erneut gescannt, stuft die App sie automatisch **um 1 Stufe zurück** (z. B. *Sehr gut → Gut*, *Gut → Unsicher*). |
+| **Intelligenter Duplikatschutz** | Duplikate werden verhindert. Wird eine bereits gespeicherte Vokabel erneut gescannt, stuft die App sie automatisch **um 1 Stufe zurück** (z. B. *Sehr gut → Gut*, *Gut → Unsicher*). |
 | **Karteikarten, Schreibmodus & Audio** | Übe mit umdrehbaren Karteikarten oder im **Schreibmodus**. Englische **Sprachausgabe** für Wörter und Beispielsätze ist eingebaut. |
 | **4-Stufen-Statistik & Übersicht** | Visuelle Fortschrittsanzeige für **Nicht gelernt**, **Unsicher**, **Gut** und **Sehr gut** – jede Stufe lässt sich mit einem Klick gezielt üben oder filtern. |
 | **Vokabel-Verwaltung & Suche** | Gespeicherte Vokabeln bearbeiten, löschen (mit Rückgängig) sowie nach **Teilwort** oder **Ganzwort** suchen. |

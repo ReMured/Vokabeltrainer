@@ -24,7 +24,12 @@ export function renderSettings(container, ctx) {
 
   function buildSetupLink() {
     const code = encodeSetupPayload(state.settings);
-    const base = window.location.href.split('#')[0].split('?')[0];
+    const host = window.location.hostname;
+    // When opened locally (e.g. VocabScan.exe on 127.0.0.1), point QR links to the public GitHub Pages URL so phones can open it!
+    const base =
+      host === '127.0.0.1' || host === 'localhost'
+        ? 'https://remured.github.io/Vokabeltrainer/'
+        : window.location.href.split('#')[0].split('?')[0];
     return { code, url: `${base}#setup=${code}` };
   }
 
@@ -111,7 +116,7 @@ export function renderSettings(container, ctx) {
     const isConnected = isGitHubConfigured(cur);
     const hasKeysNow = Boolean(isConnected || cur.geminiApiKey?.trim());
     const { code: setupCode, url: setupUrl } = buildSetupLink();
-    const qrSvg = showTransferQr ? renderQrSvg(setupUrl, 230) : null;
+    const qrSvg = showTransferQr ? renderQrSvg(setupUrl, 280) : null;
 
     container.innerHTML = `
       <div class="page-header">
